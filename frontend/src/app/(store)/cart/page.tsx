@@ -332,9 +332,10 @@ export default function CartPage() {
               <Button
                 size="lg"
                 className="w-full"
+                disabled={process.env.NEXT_PUBLIC_DEMO === 'true'}
                 onClick={() => router.push(user ? '/checkout' : '/login?next=/checkout')}
               >
-                {user ? 'Proceed to Checkout' : 'Sign in to Checkout'}
+                {process.env.NEXT_PUBLIC_DEMO === 'true' ? 'Checkout disabled in demo' : user ? 'Proceed to Checkout' : 'Sign in to Checkout'}
               </Button>
               <p className="text-[11px] text-center text-slate-400">
                 Final prices & discounts are recalculated and verified on the server.

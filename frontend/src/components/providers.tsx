@@ -25,7 +25,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const mergeGuestCartToServer = useCartStore((s) => s.mergeGuestCartToServer);
 
   useEffect(() => {
-    void bootstrap();
+    if (process.env.NEXT_PUBLIC_DEMO !== "true") void bootstrap();
   }, [bootstrap]);
 
   useEffect(() => {
